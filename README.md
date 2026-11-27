@@ -68,7 +68,8 @@ You don't need to clone this repo. All you need is .NET installed on your machin
 Open **PowerShell**, **Terminal** or **Command Prompt** – anywhere you can run dotnet commands – and install the template directly from GitHub. This only needs to be done once:
  
 ```bash
-dotnet new install gh:ParreG/pg-webapi-template
+git clone https://github.com/ParreG/pg-webapi-template.git
+dotnet new install ./pg-webapi-template
 ```
  
 After that, navigate to the folder where you want to create your new project and run:
@@ -82,7 +83,7 @@ A new folder called `Your.ProjectName` will be created with all the files alread
 To uninstall the template if you no longer need it:
  
 ```bash
-dotnet new uninstall gh:ParreG/pg-webapi-template
+dotnet new uninstall ./pg-webapi-template
 ```
 
 ---
