@@ -1,7 +1,7 @@
 {
   "$schema": "http://json.schemastore.org/template",
   "author": "Parman Gitijah",
-  "classifications": ["Web", "API", "FourLayerArchitechture", "4LayerArchitechture"],
+  "classifications": ["Web", "API", "FourLayerArchitecture", "4LayerArchitecture"],
   "identity": "PG.WebApi.Template",
   "name": "PG Web API Template",
   "shortName": "pg-webapi",
