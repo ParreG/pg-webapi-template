@@ -12,6 +12,7 @@ namespace PG.ProjectName
 
             // Add services to the container.
             builder.Services.ServiceCollection();
+            builder.Services.AddAuthConfiguration(builder.Configuration);
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
@@ -36,6 +37,7 @@ namespace PG.ProjectName
 
             app.UseHttpsRedirection();
 
+            app.UseAuthentication();
             app.UseAuthorization();
 
 
