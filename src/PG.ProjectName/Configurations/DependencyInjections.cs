@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection.Extensions;
+﻿using PG.ProjectName.Repositories;
+using PG.ProjectName.Repositories.Interfaces;
 using PG.ProjectName.Services;
 using PG.ProjectName.Services.Interfaces;
 
@@ -8,9 +9,8 @@ namespace PG.ProjectName.Configurations
     {
         public static IServiceCollection ServiceCollection(this IServiceCollection services)
         {
+            services.AddScoped(typeof(IRepository<>), typeof(Repository<>));
             services.AddScoped<IValidationService, ValidationService>();
-            //services.AddSingleton();
-            //services.TryAddTransient();
 
             return services;
         }
