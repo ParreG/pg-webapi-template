@@ -3,6 +3,7 @@ using PG.ProjectName.Services.Interfaces;
 using System.Collections;
 using System.Globalization;
 using System.Resources;
+
 namespace PG.ProjectName.Services
 {
     public class ValidationService : IValidationService
@@ -27,48 +28,17 @@ namespace PG.ProjectName.Services
 
             return Task.FromResult(dictionary);
         }
+
+        public string NotFound => Validations.Error_NotFound;
+        public string BadRequest => Validations.Error_BadRequest;
+        public string Unauthorized => Validations.Error_Unauthorized;
+        public string Forbidden => Validations.Error_Forbidden;
+        public string Conflict => Validations.Error_Conflict;
+        public string InternalServer => Validations.Error_InternalServer;
+
+        public string Required => Validations.Validation_Required;
+        public string InvalidEmail => Validations.Validation_InvalidEmail;
+        public string MaxLength => Validations.Validation_MaxLength;
+        public string MinLength => Validations.Validation_MinLength;
     }
-
-
-public static class ValidationServiceEndpoints
-{
-	public static void MapValidationServiceEndpoints (this IEndpointRouteBuilder routes)
-    {
-        var group = routes.MapGroup("/api/ValidationService").WithTags(nameof(ValidationService));
-
-        group.MapGet("/", () =>
-        {
-            return new [] { new ValidationService() };
-        })
-        .WithName("GetAllValidationServices")
-        .WithOpenApi();
-
-        group.MapGet("/{id}", (int id) =>
-        {
-            //return new ValidationService { ID = id };
-        })
-        .WithName("GetValidationServiceById")
-        .WithOpenApi();
-
-        group.MapPut("/{id}", (int id, ValidationService input) =>
-        {
-            return TypedResults.NoContent();
-        })
-        .WithName("UpdateValidationService")
-        .WithOpenApi();
-
-        group.MapPost("/", (ValidationService model) =>
-        {
-            //return TypedResults.Created($"/api/ValidationServices/{model.ID}", model);
-        })
-        .WithName("CreateValidationService")
-        .WithOpenApi();
-
-        group.MapDelete("/{id}", (int id) =>
-        {
-            //return TypedResults.Ok(new ValidationService { ID = id });
-        })
-        .WithName("DeleteValidationService")
-        .WithOpenApi();
-    }
-}}
+}
